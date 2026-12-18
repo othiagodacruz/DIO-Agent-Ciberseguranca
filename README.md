@@ -50,4 +50,26 @@ funcionando na versão vulnerável e falhando na corrigida.
 
 ## Evidências
 
-PREENCHER com os prints da análise e da validação.
+Instalação e configuração do Hermes no Windows, na opção gratuita:
+
+![Instalação do Hermes](images/evidencia-1-instalacao-hermes.png)
+
+![Configuração do Hermes](images/evidencia-2-configuracao-hermes.png)
+
+![Agente aberto na pasta do projeto](images/evidencia-3-agente-aberto.png)
+
+Análise do `lab/app.py`: o agente identificou SQL Injection (CWE-89), explicou a exploração no laboratório, citou MITRE ATT&CK T1190 com a ressalva de contexto e avaliou impacto, probabilidade e severidade no formato da skill, orientando a correção com consulta parametrizada.
+
+![Análise de SQL Injection](images/evidencia-4-analise-sql-injection.png)
+
+![Detalhe da análise](images/evidencia-5-analise-detalhe.png)
+
+Validação: analisando `lab/app_corrigido.py`, o agente executou o laboratório e confirmou a mitigação, login válido retornando True e a tentativa de injeção retornando False.
+
+![Validação da mitigação](images/evidencia-6-validacao-mitigacao.png)
+
+Cenário descrito: diante de um servidor Ubuntu de laboratório exposto, o agente orientou inventário somente de leitura, alertou para não alterar o firewall antes de confirmar o acesso e perguntou o contexto antes de sugerir mudanças: quais serviços ou portas devem ficar acessíveis pela internet.
+
+![Pergunta do cenário Ubuntu](images/evidencia-7-cenario-ubuntu-pergunta.png)
+
+![Resposta do cenário Ubuntu](images/evidencia-8-cenario-ubuntu-resposta.png)
